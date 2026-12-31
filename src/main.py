@@ -1,6 +1,7 @@
 import pygame as pg
 
 from .config import FPS, WIDTH, HEIGHT
+from .scenes.homescene import HomeScene
 
 pg.init()
 
@@ -12,17 +13,14 @@ class App:
 
         pg.display.set_caption('Python Socket Chatroom')
 
-        self.running = True
+        self.active_scene = HomeScene(self.window)
 
     def mainloop(self):
-        while self.running:
-            self.window.fill((0, 0, 0))
+        while self.active_scene is not None:
+            events = pg.event.get()
 
-            for e in pg.event.get():
-                if e.type == pg.QUIT:
-                    self.running = False
-
-            # Code here
+            self.active_scene.main(events)
+            self.active_scene = self.active_scene.next_scene
 
             pg.display.update()
             self.clock.tick(FPS)

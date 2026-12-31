@@ -13,7 +13,7 @@ class Scene(ABC):
         self.next_scene = self
 
     @abstractmethod
-    def process_events(self, event: list[pg.Event]):
+    def process_event(self, event: pg.Event):
         pass
 
     @abstractmethod
@@ -23,6 +23,17 @@ class Scene(ABC):
     @abstractmethod
     def draw(self):
         pass
+
+    def main(self, events: list[pg.Event]):
+        for event in events:
+            if event.type == pg.QUIT:
+                self.terminate()
+                continue
+
+            self.process_event(event)
+
+        self.update()
+        self.draw()
 
     def switch_to_scene(self, scene: Scene):
         self.next_scene = scene
