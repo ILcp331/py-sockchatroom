@@ -1,0 +1,4 @@
+FPS = 60
+
+WIDTH = 550
+HEIGHT = 900
